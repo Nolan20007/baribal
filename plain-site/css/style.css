@@ -1230,7 +1230,7 @@ html[data-theme="light"] .device-preview-close{color:#222;border-color:rgba(20,2
 /* Estimate block: restore the original intro and form, with a separate service checklist between them. */
 .estimate-inner{grid-template-columns:minmax(0,1fr) 315px 420px;column-gap:34px;align-items:center}
 .estimate-intro{min-width:0}
-.estimate-services{min-width:0;margin:0;padding:13px 12px;border:1px solid #454648;display:flex;flex-direction:column;gap:9px;max-height:440px;overflow:auto;align-self:center}
+.estimate-services{min-width:0;margin:0;padding:13px 12px;border:1px solid #454648;display:flex;flex-direction:column;gap:9px;max-height:340px;overflow:auto;align-self:center}
 .estimate-services-title{color:#c4c2bd;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
 .estimate-service-option{display:flex;align-items:flex-start;gap:8px;color:#e7e5e0;font-size:9px;line-height:1.35;letter-spacing:0;text-transform:none;cursor:pointer}
 .estimate-service-option input{appearance:auto;-webkit-appearance:checkbox;width:13px;height:13px;flex:0 0 13px;margin:1px 0 0;padding:0;accent-color:var(--orange);cursor:pointer}
