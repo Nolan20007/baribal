@@ -51,19 +51,9 @@ for relative_path, source_label in PAGES.items():
     if not source_match or source_match.group(1) != source_label:
         raise SystemExit(f"Incorrect data-page-source on {page}; expected {source_label!r}")
 
-    if relative_path in (Path("index.html"), Path("tehnology/index.html")):
-        if html.count(SLOT) != 1:
-            raise SystemExit(f"Expected exactly one shared-calculator slot in {page}")
-        html = html.replace(SLOT, component, 1)
-    else:
-        if SLOT in html:
-            raise SystemExit(f"Unexpected shared-calculator slot in {page}")
-        if find_estimate_section(html):
-            raise SystemExit(f"An estimate section already exists on {page}")
-        main_close = re.search(r"</main\s*>", html, re.I)
-        if not main_close:
-            raise SystemExit(f"Closing main tag is missing on {page}")
-        html = html[:main_close.start()] + component + "\n" + html[main_close.start():]
+    if html.count(SLOT) != 1:
+        raise SystemExit(f"Expected exactly one shared-calculator slot in {page}")
+    html = html.replace(SLOT, component, 1)
 
     if find_estimate_section(html) is None:
         raise SystemExit(f"Shared calculator was not inserted on {page}")
