@@ -100,3 +100,5 @@
 - Использованы существующие локальные фотографии; штатный оптимизатор изображений создаст адаптивные WebP/srcset при сборке. Общий CSS и модуль обратной связи не переписывались.
 - Последние коммиты страниц: антихром `8cd4664`, бронирование фар `4511f35`, полировка фар `d029977`; обзорная страница `1949e81`; каталог `967fbe7`; sitemap `1b5f81e`. Обновлены workflow deploy Pages `3802f3d` и Timeweb `3a23b6e` для обязательной проверки новых маршрутов.
 - **Не считать опубликованным или проверенным до завершения GitHub Actions и проверки реальных URL на сайте.**
+
+- GitHub Pages: final validation run [46204488452](https://github.com/Nolan20007/baribal/actions/runs/46204488452) and deploy run [46204488382](https://github.com/Nolan20007/baribal/actions/runs/46204488382) completed successfully. Build, responsive-image optimization and automatic link/asset validation passed. Visual inspection through the available browser source was not possible. The separate Timeweb workflow is manual and was not triggered; production deployment to Timeweb is not confirmed.
