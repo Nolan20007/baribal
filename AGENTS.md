@@ -545,3 +545,10 @@ Commit с исправленными путями workflow: `1db2f91e387765e3255
 - **Статус:** исходники готовы; ожидается проверка сборки/deploy и опубликованных URL в обеих темах, на desktop/mobile, а также проверка изображений, CTA и форм. Не отмечать выполненными до подтверждения на сайте.
 
 - GitHub Actions final verification: Validate run `46204488452` — success; GitHub Pages deployment run `46204488382` — success (final documentation commit SHA at time of deploy `171fd6eb1472e17ef216ffb10060dd99eb661cb6`). Browser-level visual inspection was not available from this session; Timeweb manual deployment has not been triggered.
+
+
+## Фотографии услуг: бронирование фар и антихром — 2026-11-29
+- Подтверждённые пользователем исходники `far.jpg` и `antichrom.jpg` перенесены из корня репозитория в `assets/images/pages/bronirovanie-far/far.jpg` и `assets/images/pages/antihrom/antichrom.jpg`.
+- Страницы подключают соответствующие оригиналы с реальными размерами 1168×784 и описательными alt. JPEG-оригиналы сохранены; не добавлять вручную отдельные WebP в исходники без необходимости.
+- При сборке GitHub Pages и Timeweb штатный `maintenance/optimize-published-images.py` должен создать WebP шириной 400, 800 и 1168 px, прописать `srcset`/`sizes` и сохранить оригинал в `data-full-src` для lightbox. Это нужно подтвердить логами Actions и проверкой опубликованных страниц.
+- Статус: исходники обновлены; визуальная проверка опубликованных страниц и PageSpeed ещё не выполнены. Timeweb workflow запускается отдельно вручную.

@@ -102,3 +102,10 @@
 - **Не считать опубликованным или проверенным до завершения GitHub Actions и проверки реальных URL на сайте.**
 
 - GitHub Pages: final validation run [46204488452](https://github.com/Nolan20007/baribal/actions/runs/46204488452) and deploy run [46204488382](https://github.com/Nolan20007/baribal/actions/runs/46204488382) completed successfully. Build, responsive-image optimization and automatic link/asset validation passed. Visual inspection through the available browser source was not possible. The separate Timeweb workflow is manual and was not triggered; production deployment to Timeweb is not confirmed.
+
+
+### 8. Перенос фотографий для бронирования фар и антихрома — 2026-11-29
+- Пользователь подтвердил изображения `far.jpg` (нанесение прозрачной плёнки на фару) и `antichrom.jpg` (нанесение чёрной плёнки на хромированную деталь).
+- Оригиналы перемещены из корня репозитория в `assets/images/pages/bronirovanie-far/far.jpg` и `assets/images/pages/antihrom/antichrom.jpg`; ссылки обновлены в соответствующих страницах. Указаны фактические размеры 1168×784 и осмысленные alt.
+- В штатной сборке оптимизатор должен создать адаптивные WebP 400/800/1168 px, `srcset`/`sizes` и сохранить полноразмерный JPEG для lightbox. Результат проверяется по логу Actions и опубликованным страницам.
+- Статус: коммит/сборка требуют проверки; визуальная проверка страниц и PageSpeed не выполнены. Timeweb deploy workflow не запускается автоматически.
