@@ -531,7 +531,7 @@ Commit с исправленными путями workflow: `1db2f91e387765e3255
 - Старая страница `plain-site/polirovka-i-zashchita-far/index.html` сохранена как обзорная страница выбора между полировкой и бронированием фар, чтобы не терять существующий URL.
 - `plain-site/sitemap.xml` дополнен тремя новыми URL. Для полировки сохранена цена 3 000 ₽ из прежнего каталога; цены антихрома и бронирования фар не выдумывались — указано «По запросу».
 - Коммиты страниц: антихром `8760b2c036f3b6fb66edfff90789a447f2443870`; бронирование фар `fda9c97f64ca76befd38b56b83de1d0b089c9d49`; полировка фар `8f6f8b5f7b0e77e1f91c4f1b310ca4fd06eabe6f`; обзорная страница `1949e81fc3a8c98aeb1acf595c4cac8e6929c59e`; каталог `967fbe7da27416c263e4f2fbd6407751b8f8004f`; sitemap `1b5f81eeda47ec7a3ef7f235d7dcd4285270009e`.
-- **Статус:** исходники готовы; ожидается проверка сборки/deploy и опубликованных URL в обеих темах, на desktop/mobile, а также проверка изображений, CTA и форм. Не отмечать выполненными до подтверждения на сайте.
+- **Статус:** Validate BARIBAL run [46204488452](https://github.com/Nolan20007/baribal/actions/runs/46204488452) — success; GitHub Pages deploy run [46204488382](https://github.com/Nolan20007/baribal/actions/runs/46204488382) — success. Сборка, адаптивная оптимизация изображений и автоматическая проверка всех опубликованных страниц/локальных ресурсов прошли. Визуально открыть страницы через доступный браузерный источник не удалось; Timeweb deploy workflow не запускался (он ручной). Поэтому страницы остаются [~] до проверки опубликованного сайта в обеих темах, на desktop/mobile, CTA и формах.
 
 
 ## Изменения страниц фар и антихрома — 2026-11-29
@@ -543,3 +543,5 @@ Commit с исправленными путями workflow: `1db2f91e387765e3255
 - Последние коммиты страниц после проверки путей ресурсов: антихром `8cd466496ac3a3fb0e9773b5ea8bcdc3a74b54b8`; бронирование фар `4511f356eb73dba0b18930563540d1f737d0dcc8`; полировка фар `d029977b04fd63f048358155d5f8547ba75a7ff2`; обзорная страница `1949e81fc3a8c98aeb1acf595c4cac8e6929c59e`; каталог `967fbe7da27416c263e4f2fbd6407751b8f8004f`; sitemap `1b5f81eeda47ec7a3ef7f235d7dcd4285270009e`.
 - Обновлены оба deploy workflow: обязательная проверка теперь включает все три новые страницы. Коммиты workflow: GitHub Pages `3802f3daf369ce174ed2b4be6d35471e4b24d42b`; Timeweb `3a23b6e9f2035922803689c7caa2daf9c1480c92`.
 - **Статус:** исходники готовы; ожидается проверка сборки/deploy и опубликованных URL в обеих темах, на desktop/mobile, а также проверка изображений, CTA и форм. Не отмечать выполненными до подтверждения на сайте.
+
+- GitHub Actions final verification: Validate run `46204488452` — success; GitHub Pages deployment run `46204488382` — success (final documentation commit SHA at time of deploy `171fd6eb1472e17ef216ffb10060dd99eb661cb6`). Browser-level visual inspection was not available from this session; Timeweb manual deployment has not been triggered.
