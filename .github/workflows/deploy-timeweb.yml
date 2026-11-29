@@ -60,6 +60,8 @@ jobs:
           python maintenance/prepare-and-validate-site.py
           rm -f dist/README.md
 
+      - name: Inject one shared estimate calculator into its three pages
+        run: python maintenance/build-shared-estimate.py
       - name: Inject shared callback forms into every page
         run: python maintenance/build-shared-forms.py
 

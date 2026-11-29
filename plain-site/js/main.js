@@ -84,8 +84,11 @@ document.querySelectorAll(".lead-form, .demo-form").forEach((form) => {
       const widget = form.closest(".contact-widget");
       const context = form.closest("[data-source-block], .modal-card, section, article, .service-card, .work-card");
       const contextHeading = context?.querySelector("h1, h2, h3, h4");
+      const pageSource = document.body.dataset.pageSource || "";
       const sourceBlock = form.dataset.sourceBlock
-        || (widget ? "Плавающий виджет связи" : contextHeading?.textContent.trim() || "Форма обратной связи");
+        || (form.matches(".estimate-form") && pageSource
+          ? "Калькулятор — " + pageSource
+          : (widget ? "Плавающий виджет связи" : contextHeading?.textContent.trim() || "Форма обратной связи"));
       const sourceButton = form.dataset.sourceButton
         || submitButton?.textContent.replace(/\s+/g, " ").trim()
         || "Отправка формы";
