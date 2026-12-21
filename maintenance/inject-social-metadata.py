@@ -156,7 +156,6 @@ def main() -> None:
   <link rel="icon" type="image/svg+xml" href="{prefix}{FAVICON_SVG}">
   <link rel="icon" type="image/png" sizes="32x32" href="{prefix}favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="{prefix}favicon-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="{prefix}apple-touch-icon.png">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="BARIBAL">
   <meta property="og:type" content="website">
