@@ -124,9 +124,9 @@ def main() -> None:
                 f"Published OG image must be a 1200x630 JPEG; got {og_format} {og_width}x{og_height}"
             )
 
-    pages = sorted(ROOT.rglob("index.html"))
+    pages = sorted(set(ROOT.rglob("index.html")) | ({ROOT / "404.html"} if (ROOT / "404.html").is_file() else set()))
     if not pages:
-        raise SystemExit("No published index.html pages found in dist/")
+        raise SystemExit("No published HTML pages found in dist/")
 
     for page in pages:
         document = page.read_text(encoding="utf-8")
