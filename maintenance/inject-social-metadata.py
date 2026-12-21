@@ -14,7 +14,6 @@ OG_IMAGE = SITE_BASE_URL + "/og.jpg"
 OG_SOURCE_IMAGE = ROOT / "assets/images/brand/og-preview.png"
 OG_OUTPUT_IMAGE = ROOT / "assets/images/brand/og-preview-wide.png"
 FAVICON_SVG = "assets/images/brand/favicon-new.svg"
-FAVICON_PNG = "assets/images/brand/bear-black.png"
 DEFAULT_DESCRIPTION = (
     "Студия защитных технологий BARIBAL в Перми: детейлинг, защита кузова "
     "и стёкол, плёнки, керамические покрытия и уход за автомобилем."
@@ -33,7 +32,7 @@ def remove_old_social_and_icon_tags(document: str) -> str:
         tag = match.group(0)
         if tag.lower().startswith("<link"):
             rel = (attr(tag, "rel") or "").lower().split()
-            return "" if any(value in {"icon", "shortcut", "apple-touch-icon"} for value in rel) else tag
+            return "" if any(value in {"icon", "shortcut"} for value in rel) else tag
         key = (attr(tag, "property") or attr(tag, "name") or "").lower()
         return "" if key.startswith(("og:", "twitter:")) else tag
 
@@ -51,57 +50,30 @@ def page_url(page: Path) -> str:
     return SITE_BASE_URL + route
 
 
-def generate_raster_icons(source_path: Path, svg_path: Path) -> None:
-    with Image.open(source_path) as opened:
-        image = ImageOps.exif_transpose(opened).convert("RGBA")
-        alpha = image.getchannel("A")
-        if alpha.getextrema() == (255, 255):
-            raise SystemExit("BARIBAL bear source must have a transparent background")
-        bounds = alpha.getbbox()
-        if not bounds:
-            raise SystemExit("BARIBAL bear source contains no visible pixels")
-        image = image.crop(bounds)
+def generate_raster_icons(source_svg_path: Path) -> None:
+    import cairosvg
 
-    # Keep the bear large and centered, while preserving a fully transparent canvas.
-    master_size = 512
-    bear = ImageOps.contain(image, (420, 420), Image.Resampling.LANCZOS)
-    canvas = Image.new("RGBA", (master_size, master_size), (0, 0, 0, 0))
-    position = ((master_size - bear.width) // 2, (master_size - bear.height) // 2)
-    canvas.alpha_composite(bear, position)
-
-    # A fine white edge keeps the dark silhouette readable on dark browser themes.
-    silhouette = canvas.getchannel("A")
-    outline = silhouette.filter(ImageFilter.MaxFilter(35))
-    outline_layer = Image.new("RGBA", canvas.size, (255, 255, 255, 0))
-    outline_layer.putalpha(outline)
-    outlined = Image.alpha_composite(outline_layer, canvas)
-
-    png_buffer = BytesIO()
-    outlined.save(png_buffer, format="PNG", optimize=True)
-    png_data = png_buffer.getvalue()
-    encoded = base64.b64encode(png_data).decode("ascii")
-    svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '
-        'viewBox="0 0 512 512">'
-        f'<image width="512" height="512" href="data:image/png;base64,{encoded}"/>'
-        '</svg>\\n'
-    )
-    svg_path.write_text(svg, encoding="utf-8")
+    svg_bytes = source_svg_path.read_bytes()
+    png_bytes = cairosvg.svg2png(bytestring=svg_bytes, output_width=512, output_height=512)
+    with Image.open(BytesIO(png_bytes)) as opened:
+        master = opened.convert("RGBA")
 
     rendered = {
-        size: outlined.resize((size, size), Image.Resampling.LANCZOS)
-        for size in (16, 32, 48, 180)
+        size: master.resize((size, size), Image.Resampling.LANCZOS)
+        for size in (16, 32, 48)
     }
     rendered[16].save(ROOT / "favicon-16.png", format="PNG", optimize=True)
     rendered[32].save(ROOT / "favicon-32.png", format="PNG", optimize=True)
-    rendered[180].save(ROOT / "apple-touch-icon.png", format="PNG", optimize=True)
     rendered[48].save(ROOT / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
 
-    for filename in ("favicon-16.png", "favicon-32.png", "apple-touch-icon.png"):
+    with Image.open(ROOT / "favicon.ico") as icon:
+        if icon.format != "ICO":
+            raise SystemExit("Generated favicon.ico is not a valid ICO file")
+    for filename, expected_size in (("favicon-16.png", (16, 16)), ("favicon-32.png", (32, 32))):
         with Image.open(ROOT / filename) as icon:
-            if icon.mode != "RGBA" or icon.getchannel("A").getextrema() == (255, 255):
-                raise SystemExit(f"{filename} lost its transparent background")
-    print("Transparent BARIBAL bear favicons generated: SVG, ICO, 16px, 32px and 180px.")
+            if icon.size != expected_size:
+                raise SystemExit(f"{filename} has unexpected dimensions: {icon.size}")
+    print("Gold-on-black BARIBAL favicons generated from the approved SVG: SVG, ICO, 16px and 32px.")
 
 def create_wide_social_preview(source_path: Path, output_path: Path) -> tuple[int, int]:
     """Create a 1200x630 share image without stretching or distorting the original artwork."""
@@ -136,12 +108,12 @@ def main() -> None:
     if not ROOT.is_dir():
         raise SystemExit("dist/ does not exist; assemble the site first")
 
-    required_assets = (OG_SOURCE_IMAGE, ROOT / FAVICON_PNG, ROOT / "og.jpg")
+    required_assets = (OG_SOURCE_IMAGE, ROOT / FAVICON_SVG, ROOT / "og.jpg")
     missing = [str(path.relative_to(ROOT)) for path in required_assets if not path.is_file() or path.stat().st_size == 0]
     if missing:
         raise SystemExit("Social preview assets missing or empty: " + ", ".join(missing))
 
-    generate_raster_icons(ROOT / FAVICON_PNG, ROOT / FAVICON_SVG)
+    generate_raster_icons(ROOT / FAVICON_SVG)
     og_width, og_height = create_wide_social_preview(OG_SOURCE_IMAGE, OG_OUTPUT_IMAGE)
     with Image.open(ROOT / "og.jpg") as opened_og:
         og_format = opened_og.format
